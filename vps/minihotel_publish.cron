@@ -1,0 +1,5 @@
+# /etc/cron.d/minihotel_publish — weekly news upload, Saturdays (Kyiv time), retries if the first try fails
+CRON_TZ=Europe/Kyiv
+0 10 * * 6 root /opt/minihotel_publish/publish.sh
+30 10 * * 6 root /opt/minihotel_publish/publish.sh
+30 11 * * 6 root /opt/minihotel_publish/publish.sh
