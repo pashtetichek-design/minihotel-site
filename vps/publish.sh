@@ -7,6 +7,8 @@ REPO=$D/repo
 LOG=$D/publish.log
 exec >>"$LOG" 2>&1
 echo "== $(date '+%F %T')"
+# cron runs in UTC; publish only from 10:00 Kyiv time (works in winter and summer time)
+[ "${FORCE:-}" = 1 ] || [ "$(TZ=Europe/Kyiv date +%H)" -ge 10 ] || { echo "before 10:00 Kyiv, skip"; exit 0; }
 export GIT_SSH_COMMAND="ssh -i $D/github_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=accept-new"
 [ -d "$REPO/.git" ] || git clone -q git@github.com:pashtetichek-design/minihotel-site.git "$REPO"
 git -C "$REPO" fetch -q origin main

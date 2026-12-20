@@ -1,5 +1,4 @@
-# /etc/cron.d/minihotel_publish — weekly news upload, Saturdays (Kyiv time), retries if the first try fails
-CRON_TZ=Europe/Kyiv
-0 10 * * 6 root /opt/minihotel_publish/publish.sh
-30 10 * * 6 root /opt/minihotel_publish/publish.sh
-30 11 * * 6 root /opt/minihotel_publish/publish.sh
+# /etc/cron.d/minihotel_publish — weekly news upload on Saturdays.
+# Server cron runs in UTC and ignores CRON_TZ, so it starts every 30 min 07:00-09:30 UTC and
+# publish.sh itself waits until 10:00 Kyiv time; it uploads only when the repo has a new commit.
+0,30 7-9 * * 6 root /opt/minihotel_publish/publish.sh
