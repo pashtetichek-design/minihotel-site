@@ -335,3 +335,4 @@ main h2 .w>span{display:inline-block}
 .copy{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
 .counter{display:flex;align-items:center;min-height:31px}
 @media(max-width:600px){.copy{flex-direction:column;align-items:flex-start}}
+.counter{flex:none}.counter a,.counter img{display:inline-block;vertical-align:middle;max-width:none}

@@ -101,7 +101,7 @@ def page(path, title, desc, body, og_image="/img/logoic.webp", schema=None, curr
 <link rel="icon" href="/img/logoic.webp">
 <link rel="preload" href="/fonts/mr-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/cg-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="/style.css?v={ASSET_V}">
 <script>document.documentElement.classList.add("js");setTimeout(function(){{if(!window.__fx)document.documentElement.classList.remove("js")}},3500)</script>
 {ld}
 <script async src="https://www.googletagmanager.com/gtag/js?id=GT-5DH4K2QQ"></script>
@@ -165,11 +165,15 @@ def page(path, title, desc, body, og_image="/img/logoic.webp", schema=None, curr
 <g id="d-fl" class="leg"><rect x="82" y="42" width="10" height="32" rx="5" fill="#f2b56b"/><ellipse cx="88" cy="74" rx="7" ry="3.8" fill="#f2b56b"/></g>
 </svg></div></div>
 <a class="fab" href="tel:{PHONE}" aria-label="Подзвонити">{icon("phone")}</a>
-<script src="/js/site.js" defer></script>
+<script src="/js/site.js?v={ASSET_V}" defer></script>
 </body></html>"""
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(doc)
+
+import hashlib as _h
+# cache-busting: browsers/Cloudflare keep style.css and site.js for days, so changing them must change the URL
+ASSET_V = _h.md5(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "style.css"), "rb").read() + open(JS, "rb").read()).hexdigest()[:8]
 
 COUNTER = """<!-- MyCounter v.2.0 -->
 <script type="text/javascript"><!--
