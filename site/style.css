@@ -338,3 +338,8 @@ main h2 .w>span{display:inline-block}
 }
 @media(max-width:1440px) and (min-width:1061px){.bar{gap:22px}.nav{gap:16px}.nav a{font-size:14px}.brand span{font-size:21px}.hcall{padding:12px 16px;font-size:14px}}
 @media(max-width:1250px) and (min-width:1061px){.hcall{display:none}}
+
+/* footer: copyright left, counter right */
+.copy{display:flex;align-items:center;justify-content:space-between;gap:16px 24px;flex-wrap:wrap}
+.counter{display:flex;align-items:center;min-height:31px}
+@media(max-width:600px){.copy{flex-direction:column;align-items:flex-start}}

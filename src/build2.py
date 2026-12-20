@@ -131,7 +131,7 @@ def page(path, title, desc, body, og_image="/img/logoic.webp", schema=None, curr
 <div><h3>Контакти</h3><p><a href="tel:{PHONE}">{PHONE_H}</a><br>Готель і зоомагазин<br>Черкаси</p></div>
 <div><h3>Ми в мережі</h3><p><a href="{VIBER}">Viber</a><br><a href="{INSTA}" target="_blank" rel="noopener">Instagram</a><br><a href="{FB}" target="_blank" rel="noopener">Facebook</a></p></div>
 <div><h3>Для гостей</h3><p><a href="#book" data-book>Попереднє бронювання</a><br><a href="/bot/">Гороскоп для улюбленця</a><br><a href="/dopomoga/">Допомогти тваринам</a></p></div>
-</div><div class="wrap copy">© 2016–2026 Міні Отель для тварин</div></footer>
+</div><div class="wrap copy"><span>© 2016–2026 Міні Отель для тварин</span><div class="counter">{COUNTER}</div></div></footer>
 <dialog id="book" aria-labelledby="bookt"><form id="bookf" novalidate>
 <button class="x" type="button" aria-label="Закрити">×</button>
 <h2 id="bookt">Попереднє бронювання</h2><p class="muted">Залиште телефон, і ми передзвонимо, щоб узгодити деталі.</p>
@@ -170,6 +170,23 @@ def page(path, title, desc, body, og_image="/img/logoic.webp", schema=None, curr
     d = os.path.join(OUT, path.strip("/"))
     os.makedirs(d, exist_ok=True)
     open(os.path.join(d, "index.html"), "w", encoding="utf-8").write(doc)
+
+COUNTER = """<!-- MyCounter v.2.0 -->
+<script type="text/javascript"><!--
+my_id = 176803;
+my_width = 88;
+my_height = 31;
+my_alt = "MyCounter - счётчик и статистика";
+//--></script>
+<script type="text/javascript"
+  src="https://get.mycounter.ua/counter2.0.js">
+</script><noscript>
+<a target="_blank" href="https://mycounter.ua/"><img
+src="https://get.mycounter.ua/counter.php?id=176803"
+title="MyCounter - счётчик и статистика"
+alt="MyCounter - счётчик и статистика"
+width="88" height="31" border="0" /></a></noscript>
+<!--/ MyCounter -->"""
 
 FEATURES = [
  ("Гороскоп на сьогодні", "Зранку ми дізнаємось, чи сьогодні день гризти капці, чи краще поспати на підвіконні."),
